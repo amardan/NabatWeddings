@@ -160,7 +160,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.desktop-nav a, .btn-outline, .hero-content a').forEach(link => {
         const rawHref = link.getAttribute('href');
         if (rawHref && rawHref.startsWith('/')) {
+            const isNavLink = !!link.closest('.desktop-nav');
             const sectionId = getSectionIdFromPath(rawHref);
+            if (!isNavLink && sectionId && standaloneSectionIds.has(sectionId)) {
+                return; // Let CTA buttons to standalone hub pages (/collections/, /locations/, /blog/) navigate normally
+            }
             if (sectionId) {
                 link.addEventListener('click', (e) => {
                     const targetExists = sectionId === 'home' ? isHomePage : (isHomePage && !!document.getElementById(sectionId));
@@ -301,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollRevealArmed = true;
         animatedElements.forEach(el => {
             const rect = el.getBoundingClientRect();
-            if (rect.top > window.innerHeight * 0.98) {
+            if (rect.top >= window.innerHeight) {
                 el.classList.add('will-reveal');
                 observer.observe(el);
             } else {
@@ -312,30 +316,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', armScrollReveal, { passive: true, once: true });
 
-    // Pre-warm lazy-loaded images after initial paint so full-page views and fast scrolling never stall
-    requestAnimationFrame(() => {
-        document.querySelectorAll('img[loading="lazy"]').forEach(img => {
-            img.loading = 'eager';
-        });
-    });
-
     // Mobile Menu Toggle
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const desktopNav = document.querySelector('.desktop-nav');
     
     if (mobileBtn && desktopNav) {
+        const closeMobileMenu = (returnFocus = false) => {
+            if (!desktopNav.classList.contains('active')) return;
+            desktopNav.classList.remove('active');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            if (returnFocus) {
+                mobileBtn.focus();
+            }
+        };
+
         mobileBtn.addEventListener('click', () => {
             const isActive = desktopNav.classList.toggle('active');
-            mobileBtn.setAttribute('aria-expanded', isActive);
+            mobileBtn.setAttribute('aria-expanded', String(isActive));
         });
         
         // Close menu when a link is clicked
         const navLinks = desktopNav.querySelectorAll('a');
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                desktopNav.classList.remove('active');
-                mobileBtn.setAttribute('aria-expanded', 'false');
-            });
+            link.addEventListener('click', () => closeMobileMenu(false));
+        });
+
+        // Close mobile menu on Escape key or outside click
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && desktopNav.classList.contains('active')) {
+                closeMobileMenu(true);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (
+                desktopNav.classList.contains('active') &&
+                !desktopNav.contains(e.target) &&
+                !mobileBtn.contains(e.target)
+            ) {
+                closeMobileMenu(false);
+            }
         });
     }
 
@@ -349,17 +369,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const resetBtn = document.getElementById('form-reset-btn');
         const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Inquiry';
 
+        const restoreSubmitButton = () => {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+                submitBtn.style.opacity = '';
+                submitBtn.style.cursor = '';
+            }
+        };
+
         if (resetBtn && successBox) {
             resetBtn.addEventListener('click', () => {
                 luxuryForm.reset();
                 successBox.style.display = 'none';
                 luxuryForm.style.display = '';
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = originalBtnText;
-                    submitBtn.style.opacity = '';
-                    submitBtn.style.cursor = '';
-                }
+                restoreSubmitButton();
             });
         }
 
@@ -406,30 +430,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     HTMLFormElement.prototype.submit.call(luxuryForm);
                 }
             } catch (err) {
-                // Network/CORS fallback to native form submission
-                HTMLFormElement.prototype.submit.call(luxuryForm);
+                if (navigator.onLine === false && errorBox) {
+                    errorBox.textContent = 'Unable to send inquiry while offline. Please check your connection or email elmira.jafari.media@gmail.com directly.';
+                    errorBox.style.display = 'block';
+                    restoreSubmitButton();
+                } else {
+                    // Network/CORS fallback to native form submission
+                    HTMLFormElement.prototype.submit.call(luxuryForm);
+                }
             }
         });
     }
 
-    // Scroll progress indicator and vertical diamond timeline
+    // Top scroll progress indicator
     const scrollProgress = document.getElementById('scrollProgress');
-    const timelineDiamond = document.getElementById('timelineDiamond');
-    if (scrollProgress || timelineDiamond) {
+    if (scrollProgress) {
         const updateProgress = () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            
-            if (scrollProgress) {
-                scrollProgress.style.width = pct + '%';
-            }
-            if (timelineDiamond) {
-                // JS fallback for browsers that don't support native CSS scroll-driven animations
-                if (!CSS.supports('animation-timeline: scroll()')) {
-                    timelineDiamond.style.top = pct + '%';
-                }
-            }
+            scrollProgress.style.width = pct + '%';
         };
         window.addEventListener('scroll', updateProgress, { passive: true });
         updateProgress();
@@ -513,7 +533,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         images.forEach((img, index) => {
             img.setAttribute('tabindex', '0');
-            img.setAttribute('role', 'button');
             img.addEventListener('click', () => openLightbox(index));
             img.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {

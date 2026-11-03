@@ -20,24 +20,28 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Nabat Persian Weddings">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="The Art of the Bilingual Persian Wedding: Weaving Farsi, English, Poetry &amp; Sacred Traditions">
     <meta property="og:description" content="Discover how a bilingual officiant weaves Persian poetry, sacred Sofreh Aghd rituals, and English storytelling into a unified wedding ceremony.">
     <meta property="og:url" content="https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/">
     <meta property="og:image" content="https://www.nabatpersianweddings.com/assets/images/video-poster-persian-ceremony.jpg">
+    <meta property="og:image:width" content="720">
+    <meta property="og:image:height" content="1280">
+    <meta property="og:image:alt" content="Bilingual Persian wedding ceremony with Sofreh Aghd and sugar rubbing ritual">
     <meta property="article:published_time" content="2026-08-28">
     <meta property="article:author" content="Elmira Jafari">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/">
-    <meta property="twitter:title" content="The Art of the Bilingual Persian Wedding | Nabat Persian Weddings">
-    <meta property="twitter:description" content="A deep dive into how bilingual Persian-English ceremonies unite families, honor ancient Sofreh Aghd customs, and celebrate modern love.">
-    <meta property="twitter:image" content="https://www.nabatpersianweddings.com/assets/images/video-poster-persian-ceremony.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/">
+    <meta name="twitter:title" content="The Art of the Bilingual Persian Wedding | Nabat Persian Weddings">
+    <meta name="twitter:description" content="A deep dive into how bilingual Persian-English ceremonies unite families, honor ancient Sofreh Aghd customs, and celebrate modern love.">
+    <meta name="twitter:image" content="https://www.nabatpersianweddings.com/assets/images/video-poster-persian-ceremony.jpg">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- JSON-LD BlogPosting Schema -->
     <script type="application/ld+json">
@@ -120,7 +124,6 @@
         "uploadDate": "2026-08-28T21:00:00-04:00",
         "duration": "PT44S",
         "contentUrl": "https://www.nabatpersianweddings.com/assets/videos/bilingual-persian-wedding-persian.mp4",
-        "embedUrl": "https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/",
         "inLanguage": "fa"
       },
       {
@@ -132,7 +135,6 @@
         "uploadDate": "2026-08-28T21:00:00-04:00",
         "duration": "PT50S",
         "contentUrl": "https://www.nabatpersianweddings.com/assets/videos/bilingual-persian-wedding-english.mp4",
-        "embedUrl": "https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/",
         "inLanguage": "en"
       }
     ]
@@ -156,7 +158,7 @@
 
     <!-- Site Header -->
     <header class="site-header fade-in">
-        <a href="/" style="text-decoration: none;"><div class="logo-text">Nabat Persian Weddings</div></a>
+        <div class="logo-text"><a href="/">Nabat Persian Weddings</a></div>
         
         <button class="mobile-menu-btn" aria-expanded="false" aria-label="Toggle navigation menu" aria-controls="mobile-nav">
             <span></span>
@@ -169,7 +171,7 @@
             <a href="/process/">Journey</a>
             <a href="/experience/">Ceremony Styles</a>
             <a href="/collections/">Collections</a>
-            <a href="/#locations-preview">Locations</a>
+            <a href="/locations/">Locations</a>
             <a href="/gallery/">Gallery</a>
             <a href="/love-stories/">Love Stories</a>
             <a href="/blog/" class="active">Blog</a>
@@ -223,12 +225,13 @@
                 <!-- English Showcase Video -->
                 <div class="blog-video-wrapper" style="max-width: 480px; margin: 3rem auto 2rem; text-align: center;">
                     <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(201,162,39,0.3); background: #000;">
-                        <video controls preload="none" playsinline poster="/assets/images/video-poster-english-address.jpg" style="width: 100%; display: block;">
+                        <video controls preload="metadata" playsinline width="720" height="1280" poster="/assets/images/video-poster-english-address.jpg" style="width: 100%; height: auto; display: block;">
                             <source src="/assets/videos/bilingual-persian-wedding-english.mp4" type="video/mp4">
                             Your browser does not support playing this video.
                         </video>
                     </div>
-                    <div style="margin-top: 0.85rem;"> English Address &amp; Ceremony</span>
+                    <div style="margin-top: 0.85rem;">
+                        <span class="video-badge badge-english"><span class="badge-dot"></span> English Address &amp; Ceremony</span>
                         <p style="font-size: 0.88rem; color: var(--color-charcoal-muted); margin: 0.35rem 0 0; font-style: italic;">
                             Watch: Elmira welcoming guests and establishing the cultural bridge in English during Nikki &amp; Sam's waterfront ceremony.
                         </p>
@@ -255,7 +258,7 @@
                             <span style="font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-charcoal-muted); font-weight: 600;">— Jalāl al-Dīn Muḥammad Rūmī</span>
                         </blockquote>
                     </div>
-                    <div class="poetry-column persian-column" dir="rtl">
+                    <div class="poetry-column persian-column" lang="fa" dir="rtl">
                         <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-saffron-dark); font-weight: 600; font-family: var(--font-sans);">متن اصیل پارسی</span>
                         <blockquote class="poetry-quote farsi-poetry" style="margin-top: 0.75rem;">
                             <p class="poetry-lines" style="font-family: var(--font-farsi); font-size: 1.7rem; line-height: 2.15; color: var(--color-charcoal);">
@@ -275,7 +278,7 @@
 
                 <h2>3. Unveiling the Sacred Symbols of the Sofreh Aghd</h2>
                 <p>
-                    The <strong>Sofreh Aghd</strong> (the wedding spread) is a customary Zoroastrian-rooted Iranian tradition dating back thousands of years. Spread on luxurious silk or cashmere textiles, every element upon the table is an emblem of blessings for the new couple's life:
+                    The <strong>Sofreh Aghd</strong> (the wedding spread) is a customary Zoroastrian-rooted Iranian tradition dating back thousands of years. While the physical Sofreh Aghd table is arranged by the couple or a specialized Sofreh designer (as Nabat Persian Weddings exclusively provides wedding officiant—or <strong>Aghed</strong> / <span lang="fa" dir="rtl" class="farsi-inline">عاقد</span>—services and does not supply the physical spread, though we gladly recommend reputable services), Elmira brings each sacred symbol to life during the ceremony. Spread on luxurious silk or cashmere textiles, every element upon the table is an emblem of blessings for the new couple's life:
                 </p>
 
                 <ul style="line-height: 1.85; margin: 1.5rem 0 2rem; padding-left: 1.4rem;">
@@ -298,12 +301,13 @@
                 <!-- Persian Showcase Video -->
                 <div class="blog-video-wrapper" style="max-width: 480px; margin: 3rem auto 2rem; text-align: center;">
                     <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(201,162,39,0.3); background: #000;">
-                        <video controls preload="none" playsinline poster="/assets/images/video-poster-persian-ceremony.jpg" style="width: 100%; display: block;">
+                        <video controls preload="metadata" playsinline width="720" height="1280" poster="/assets/images/video-poster-persian-ceremony.jpg" style="width: 100%; height: auto; display: block;">
                             <source src="/assets/videos/bilingual-persian-wedding-persian.mp4" type="video/mp4">
                             Your browser does not support playing this video.
                         </video>
                     </div>
-                    <div style="margin-top: 0.85rem;"> Persian Ceremony &amp; Sofreh Aghd</span>
+                    <div style="margin-top: 0.85rem;">
+                        <span class="video-badge badge-persian"><span class="badge-dot"></span> Persian Ceremony &amp; Sofreh Aghd</span>
                         <p style="font-size: 0.88rem; color: var(--color-charcoal-muted); margin: 0.35rem 0 0; font-style: italic;">
                             Watch: The Kand-Sabi sugar ceremony and traditional Farsi blessings officiated by Elmira Jafari.
                         </p>
@@ -315,7 +319,7 @@
                     In traditional Persian nuptials, the officiant asks the groom for his consent once, and he answers promptly. But when the officiant turns to the bride, tradition calls for a delightful game of playful hesitation:
                 </p>
                 <p>
-                    The first time Elmira asks for the bride's consent, a bridesmaid or family member chimes in: <em>"Aroos rafteh gol bechineh!"</em> (The bride has gone to pick flowers!). The second time, another voice smiles: <em>"Aroos rafteh golab biyareh!"</em> (The bride has gone to bring rosewater!). Only upon the third inquiry, after the groom presents a symbolic gift (<em>Zir Lafzi</em>), does the bride joyfully declare: <strong>«با اجازه پدر و مادرم و بزرگترها، بله!»</strong> (<em>"With the blessing of my parents and elders, I do!"</em>).
+                    The first time Elmira asks for the bride's consent, a bridesmaid or family member chimes in: <em>"Aroos rafteh gol bechineh!"</em> (The bride has gone to pick flowers!). The second time, another voice smiles: <em>"Aroos rafteh golab biyareh!"</em> (The bride has gone to bring rosewater!). Only upon the third inquiry, after the groom presents a symbolic gift (<em>Zir Lafzi</em>), does the bride joyfully declare: <strong lang="fa" dir="rtl" class="farsi-inline">«با اجازه پدر و مادرم و بزرگترها، بله!»</strong> (<em>"With the blessing of my parents and elders, I do!"</em>).
                 </p>
                 <p>
                     When explained eloquently in English beforehand, non-Iranian guests eagerly anticipate these cues and burst into cheerful applause and traditional <em>Khel-Khel</em> trills when the bride finally gives her sweet consent.

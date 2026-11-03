@@ -44,7 +44,7 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
       const rel = path.relative(REPO_ROOT, file);
       const content = fs.readFileSync(file, 'utf8');
       const matches = [...content.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
-      assert.ok(matches.length > 0 || rel === '404.html' || rel === 'privacy/index.html', `Expected JSON-LD in ${rel}`);
+      assert.ok(matches.length > 0 || rel === '404.html', `Expected JSON-LD in ${rel}`);
       for (const m of matches) {
         assert.doesNotThrow(() => JSON.parse(m[1]), `Invalid JSON-LD in ${rel}`);
       }
@@ -74,10 +74,18 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
         const targetPath = cleanRef.startsWith('/')
           ? path.join(REPO_ROOT, cleanRef)
           : path.join(path.dirname(file), cleanRef);
-        assert.ok(
-          fs.existsSync(targetPath),
-          `Broken reference in ${rel}: "${ref}" -> ${targetPath} does not exist`
-        );
+        if (cleanRef.endsWith('/')) {
+          const indexHtmlPath = path.join(targetPath, 'index.html');
+          assert.ok(
+            fs.existsSync(indexHtmlPath),
+            `Broken route directory reference in ${rel}: "${ref}" -> ${indexHtmlPath} does not exist`
+          );
+        } else {
+          assert.ok(
+            fs.existsSync(targetPath),
+            `Broken reference in ${rel}: "${ref}" -> ${targetPath} does not exist`
+          );
+        }
       }
     }
   });

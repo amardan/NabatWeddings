@@ -99,53 +99,62 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <main id="main-content" class="error-container">
-        <h1>Page Moved</h1>
-        <p class="error-message">Our ceremony of love continues on our main page</p>
-        <p class="redirect-text">You are being redirected to our homepage in <span id="countdown">3</span> seconds...</p>
-        <a id="redirect-link" href="/" class="btn-luxury">Go to Homepage</a>
+        <h1>Page Not Found</h1>
+        <p class="error-message">The page you are looking for may have moved or no longer exists.</p>
+        <p class="redirect-text" id="suggestion-text">Explore our bilingual Persian &amp; English wedding ceremony collections, regional guides, or return home below.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center;">
+            <a id="redirect-link" href="/" class="btn-luxury">Return to Homepage</a>
+            <a href="/collections/" class="btn-luxury">View Collections</a>
+            <a href="/contact/" class="btn-luxury">Inquire</a>
+        </div>
     </main>
 
     <script>
-        // Mapping old page paths to sections of the new single-page experience
+        // Suggest the closest matching section without forcing an automatic redirect timer
         const path = window.location.pathname.toLowerCase().replace(/\/$/, "");
         let target = "/";
+        let label = "Return to Homepage";
 
         if (path.includes("gallery") || path.includes("photo") || path.includes("video")) {
             target = "/gallery/";
+            label = "Explore Gallery";
         } else if (path.includes("collection") || path.includes("package") || path.includes("pric") || path.includes("rate") || path.includes("cost")) {
             target = "/collections/";
+            label = "Explore Collections & Pricing";
         } else if (path.includes("blog") || path.includes("journal") || path.includes("article") || path.includes("post")) {
             target = "/blog/";
+            label = "Visit The Nabat Journal";
         } else if (path.includes("testimonial") || path.includes("stories") || path.includes("reviews") || path.includes("love")) {
             target = "/love-stories/";
+            label = "Read Love Stories";
         } else if (path.includes("faq") || path.includes("question")) {
             target = "/faq/";
+            label = "View Frequently Asked Questions";
         } else if (path.includes("privacy") || path.includes("policy")) {
             target = "/privacy/";
+            label = "Read Privacy Policy";
         } else if (path.includes("contact") || path.includes("book") || path.includes("inquir")) {
             target = "/contact/";
+            label = "Inquire & Check Availability";
         } else if (path.includes("about") || path.includes("meaning") || path.includes("sweetness") || path.includes("elmira")) {
             target = "/about/";
+            label = "About Elmira Jafari";
         } else if (path.includes("process") || path.includes("step") || path.includes("journey") || path.includes("service")) {
             target = "/process/";
+            label = "Explore Ceremony Journey";
         } else if (path.includes("locations") || path.includes("location") || path.includes("map") || path.includes("area")) {
             target = "/locations/";
+            label = "Explore Locations Served";
         } else if (path.includes("experience") || path.includes("style") || path.includes("sofreh")) {
             target = "/experience/";
+            label = "Explore Ceremony Styles";
         }
 
-        document.getElementById("redirect-link").href = target;
-
-        let timeLeft = 3;
-        const countdownEl = document.getElementById("countdown");
-        const interval = setInterval(() => {
-            timeLeft--;
-            countdownEl.textContent = timeLeft;
-            if (timeLeft <= 0) {
-                clearInterval(interval);
-                window.location.href = target;
-            }
-        }, 1000);
+        const redirectLink = document.getElementById("redirect-link");
+        if (redirectLink) {
+            redirectLink.href = target;
+            redirectLink.textContent = label;
+        }
     </script>
 </body>
 </html>

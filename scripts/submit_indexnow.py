@@ -50,34 +50,31 @@ def submit_to_indexnow():
         "urlList": urls
     }
 
-    endpoints = [
-        "https://api.indexnow.org/indexnow",
-        "https://www.bing.com/indexnow",
-        "https://yandex.com/indexnow"
-    ]
-
+    # IndexNow automatically syndicates submissions across all participating search engines (Bing, Yandex, Seznam, Naver)
+    endpoint = "https://api.indexnow.org/indexnow"
     data = json.dumps(payload).encode('utf-8')
     ctx = ssl.create_default_context()
 
-    for endpoint in endpoints:
-        print(f"\nSubmitting URLs to {endpoint}...")
-        req = urllib.request.Request(
-            endpoint,
-            data=data,
-            headers={'Content-Type': 'application/json; charset=utf-8', 'User-Agent': 'NabatWeddings-IndexNow/2.0'},
-            method='POST'
-        )
-        try:
-            with urllib.request.urlopen(req, context=ctx, timeout=10) as response:
-                status_code = response.getcode()
-                response_text = response.read().decode('utf-8')
-                print(f"-> Success! HTTP Status: {status_code}")
-                if response_text:
-                    print(f"   Response: {response_text}")
-        except urllib.error.HTTPError as e:
-            print(f"-> HTTP Error {e.code}: {e.reason}")
-        except Exception as e:
-            print(f"-> Connection Error: {e}")
+    print(f"\nSubmitting URLs to {endpoint}...")
+    req = urllib.request.Request(
+        endpoint,
+        data=data,
+        headers={'Content-Type': 'application/json; charset=utf-8', 'User-Agent': 'NabatWeddings-IndexNow/2.0'},
+        method='POST'
+    )
+    try:
+        with urllib.request.urlopen(req, context=ctx, timeout=10) as response:
+            status_code = response.getcode()
+            response_text = response.read().decode('utf-8')
+            print(f"-> Success! HTTP Status: {status_code}")
+            if response_text:
+                print(f"   Response: {response_text}")
+    except urllib.error.HTTPError as e:
+        print(f"-> HTTP Error {e.code}: {e.reason}")
+        sys.exit(1)
+    except Exception as e:
+        print(f"-> Connection Error: {e}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     submit_to_indexnow()

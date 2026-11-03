@@ -5,7 +5,7 @@ import re
 routes = {
     "about": {
         "title": "Meet Elmira Jafari | Bilingual Persian Wedding Officiant",
-        "description": "Meet Elmira Jafari, an award-nominated journalist offering luxury bilingual Farsi/English wedding ceremonies and Sofreh Aghd in DMV and worldwide.",
+        "description": "Meet Elmira Jafari, an award-nominated journalist and Persian wedding officiant (Aghed) officiating bilingual Farsi/English ceremonies in DMV and worldwide.",
         "h1": "About Elmira Jafari",
         "breadcrumb_name": "About Elmira",
     },
@@ -17,7 +17,7 @@ routes = {
     },
     "experience": {
         "title": "Ceremony Styles & Experience | Nabat Persian Weddings",
-        "description": "Bilingual wedding officiating, traditional Sofreh Aghd, and modern custom scripts. Based in DMV, serving NYC, California, Florida, and worldwide.",
+        "description": "Bilingual wedding officiating (Aghed), traditional Sofreh Aghd rituals, and modern custom scripts. Based in DMV, serving NYC, California, and worldwide.",
         "h1": "Ceremony Styles & Experience",
         "breadcrumb_name": "Ceremony Styles",
     },
@@ -35,7 +35,7 @@ routes = {
     },
     "faq": {
         "title": "Frequently Asked Questions | Nabat Persian Weddings",
-        "description": "Find answers to common questions about bilingual wedding ceremonies, traditional Sofreh Aghd, custom scripts, travel fees, and more.",
+        "description": "Find answers to common questions about bilingual Persian wedding officiating (Aghed), Sofreh Aghd traditions, custom scripts, travel fees, and more.",
         "h1": "Frequently Asked Questions",
         "breadcrumb_name": "FAQ",
     },
@@ -90,10 +90,10 @@ def generate_subpages():
             flags=re.IGNORECASE
         )
         
-        # Replace Open Graph URL tag
+        # Align Open Graph URL tag with canonical root so canonical and og:url signals never conflict
         html = re.sub(
             r'<meta\s+property="og:url"\s+content=".*?">',
-            f'<meta property="og:url" content="{route_url}">',
+            f'<meta property="og:url" content="{canonical_root}">',
             html,
             flags=re.IGNORECASE
         )
@@ -116,62 +116,32 @@ def generate_subpages():
         
         # Replace Twitter URL tag
         html = re.sub(
-            r'<meta\s+property="twitter:url"\s+content=".*?">',
-            f'<meta property="twitter:url" content="{route_url}">',
+            r'<meta\s+(?:name|property)="twitter:url"\s+content=".*?">',
+            f'<meta name="twitter:url" content="{canonical_root}">',
             html,
             flags=re.IGNORECASE
         )
         
         # Replace Twitter Title tag
         html = re.sub(
-            r'<meta\s+property="twitter:title"\s+content=".*?">',
-            f'<meta property="twitter:title" content="{meta["title"]}">',
+            r'<meta\s+(?:name|property)="twitter:title"\s+content=".*?">',
+            f'<meta name="twitter:title" content="{meta["title"]}">',
             html,
             flags=re.IGNORECASE
         )
         
         # Replace Twitter Description tag
         html = re.sub(
-            r'<meta\s+property="twitter:description"\s+content=".*?">',
-            f'<meta property="twitter:description" content="{meta["description"]}">',
+            r'<meta\s+(?:name|property)="twitter:description"\s+content=".*?">',
+            f'<meta name="twitter:description" content="{meta["description"]}">',
             html,
             flags=re.IGNORECASE
         )
         
         # Replace hero H1 tag for subpages
         html = re.sub(
-            r'<h1>Nabat Persian Weddings</h1>',
-            f'<h1>{meta["h1"]}</h1>',
-            html,
-            count=1
-        )
-        
-        # Build tailored 2-item BreadcrumbList schema for subpages
-        subpage_breadcrumb_schema = f'''<script type="application/ld+json">
-    {{
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {{
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.nabatpersianweddings.com/"
-        }},
-        {{
-          "@type": "ListItem",
-          "position": 2,
-          "name": "{meta['breadcrumb_name']}",
-          "item": "{route_url}"
-        }}
-      ]
-    }}
-    </script>'''
-
-        # Replace 10-item BreadcrumbList schema with tailored 2-item subpage BreadcrumbList schema
-        html = re.sub(
-            r'<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "BreadcrumbList",[\s\S]*?</script>',
-            subpage_breadcrumb_schema,
+            r'<h1([^>]*)>Nabat Persian Weddings</h1>',
+            rf'<h1\1>{meta["h1"]}</h1>',
             html,
             count=1
         )
