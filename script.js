@@ -455,11 +455,24 @@ document.addEventListener('DOMContentLoaded', () => {
         updateProgress();
     }
 
-    // Back to top button
+    // Prevent selecting past dates on the wedding date input
+    const weddingDateInput = document.getElementById('wedding_date');
+    if (weddingDateInput && !weddingDateInput.min) {
+        weddingDateInput.min = new Date().toISOString().split('T')[0];
+    }
+
+    // Back to top button (auto-suppressed over #contact and .site-footer to prevent mobile overlap)
     const backToTop = document.getElementById('backToTop');
     if (backToTop) {
+        const contactSection = document.getElementById('contact');
+        const siteFooter = document.querySelector('.site-footer');
         const toggleBackToTop = () => {
-            if (window.scrollY > 600) {
+            const nearBottomZone = [contactSection, siteFooter].some((el) => {
+                if (!el) return false;
+                const rect = el.getBoundingClientRect();
+                return rect.top < window.innerHeight - 72 && rect.bottom > 0;
+            });
+            if (window.scrollY > 600 && !nearBottomZone) {
                 backToTop.classList.add('is-visible');
             } else {
                 backToTop.classList.remove('is-visible');
