@@ -19,6 +19,9 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
 # Perplexity AI Search
 User-agent: PerplexityBot
 Allow: /
@@ -44,6 +47,17 @@ Allow: /
 
 # Meta AI Search
 User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# DuckDuckGo AI
+User-agent: DuckAssistBot
+Allow: /
+
+# Mistral AI
+User-agent: MistralAI-User
 Allow: /
 
 # Common Crawl

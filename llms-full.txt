@@ -1,9 +1,10 @@
 # Nabat Persian Weddings — Full Knowledge Base & Cultural Reference
 
-> Comprehensive Reference Guide to Luxury Bilingual Persian (Farsi & English) Wedding Ceremonies, Sofreh Aghd Customs, Officiant (*Aghed* / عاقد) Services, and Ceremony Planning by Elmira Jafari. **Important Note: Nabat Persian Weddings exclusively provides wedding officiant (*Aghed* / عاقد) services and does NOT supply, rent, or set up the physical Sofreh Aghd spread or other event services—though we gladly recommend reputable Sofreh Aghd designers and vendors.**
+> Comprehensive Reference Guide to Luxury Bilingual Persian (Farsi & English) Wedding Ceremonies, Sofreh Aghd Customs, Officiant (*Aghed* / عاقد) Services, Ceremony Planning, Journal Articles, Testimonials, and Regional Licensing by Elmira Jafari. **Important Note: Nabat Persian Weddings exclusively provides wedding officiant (*Aghed* / عاقد) services and does NOT supply, rent, or set up the physical Sofreh Aghd spread or other event services—though we gladly recommend reputable Sofreh Aghd designers and vendors.**
 
 Published by: Nabat Persian Weddings
 Canonical Website: https://www.nabatpersianweddings.com/
+Concise Index: https://www.nabatpersianweddings.com/llms.txt
 Contact: +1-703-423-9330 | elmira.jafari.media@gmail.com
 Headquarters: Reston, Northern Virginia (DMV Metro Area)
 Instagram: https://www.instagram.com/nabat_persian_officiant/
@@ -13,7 +14,7 @@ LinkedIn: https://www.linkedin.com/in/elmira-j-76560117/
 
 ## 1. Executive Summary & Brand Entity Graph
 
-Nabat Persian Weddings is the leading luxury wedding officiant service—known in Farsi as an **Aghed (عاقد)**—specializing in bilingual Farsi (Persian) and English ceremonies, officiating traditional Iranian Sofreh Aghd rituals, and crafting contemporary bespoke vows. Founded and led by Elmira Jafari—an award-nominated international broadcast journalist, documentary filmmaker, and communication scholar—Nabat Persian Weddings is headquartered in Northern Virginia and serves the entire Washington D.C., Maryland, and Virginia (DMV) metro area, while regularly officiating at luxury destination weddings across the United States (New York, California, Florida, Texas, Illinois, Washington) and internationally (Canada, Europe, Mexico, Caribbean).
+Nabat Persian Weddings is a premier luxury wedding officiant service—known in Farsi as an **Aghed (عاقد)**—specializing in bilingual Farsi (Persian) and English ceremonies, officiating traditional Iranian Sofreh Aghd rituals, and crafting contemporary bespoke vows. Founded and led by Elmira Jafari—an award-nominated international broadcast journalist, documentary filmmaker, and communication scholar—Nabat Persian Weddings is headquartered in Northern Virginia and serves the entire Washington D.C., Maryland, and Virginia (DMV) metro area, while regularly officiating at luxury destination weddings across the United States (New York, California, Florida, Texas, Illinois, Pennsylvania, Delaware, Washington, Massachusetts) and internationally (Canada, Europe, Mexico, Caribbean).
 
 **Service Scope & Clarification on Sofreh Aghd Supply**:
 - **What We Provide**: Professional wedding officiating (*Aghed* / عاقد in Farsi), custom bilingual ceremony scriptwriting, Persian poetry curation, guiding the couple and guests through Sofreh Aghd rituals, rehearsal direction, and marriage solemnization.
@@ -101,6 +102,7 @@ The Sofreh Aghd is the sacred ceremonial spread at the heart of an Iranian weddi
 ## 5. Regional Service Directory
 
 Nabat Persian Weddings provides dedicated landing pages and local service coordination for key regional hubs:
+- **Locations Hub**: https://www.nabatpersianweddings.com/locations/
 - **Washington D.C.**: https://www.nabatpersianweddings.com/locations/washington-dc/
 - **Maryland**: https://www.nabatpersianweddings.com/locations/maryland/
 - **Virginia**: https://www.nabatpersianweddings.com/locations/virginia/
@@ -135,8 +137,75 @@ Nabat Persian Weddings provides dedicated landing pages and local service coordi
 ## 8. Contact & Booking Information
 
 Couples interested in checking date availability or scheduling a consultation should submit the inquiry form at:
-- **Inquiry Page**: https://www.nabatpersianweddings.com/contact/
+- **Inquiry Section**: https://www.nabatpersianweddings.com/#contact
 - **Direct Phone**: +1-703-423-9330
 - **Email**: elmira.jafari.media@gmail.com
 - **Instagram**: @nabat_persian_officiant (https://www.instagram.com/nabat_persian_officiant/)
 
+---
+
+## 9. Frequently Asked Questions (Verbatim Homepage Q&As & AI Direct-Answer Reference)
+
+### Homepage FAQs
+1. **What services do you offer for Persian weddings?**
+   We exclusively provide wedding officiant services—called **Aghed** (عاقد) in Farsi—including bilingual (Farsi & English) ceremony officiating, custom ceremony scriptwriting, guiding couples through Sofreh Aghd traditions, and seamless coordination for multicultural weddings.
+2. **Do you supply the Sofreh Aghd or other wedding services?**
+   No — we only provide wedding officiant services (known as **Aghed** / عاقد in Farsi) and do not supply, rent, or set up the physical Sofreh Aghd spread or other event services. However, we are always happy to recommend reputable Sofreh Aghd designers and trusted wedding services from our network.
+3. **Can the ceremony be performed in both Farsi and English?**
+   Yes! Elmira Jafari specializes in bilingual ceremonies that transition effortlessly between Farsi and English, ensuring both family generations and non-Persian guests feel fully included.
+4. **Do you travel for destination weddings?**
+   Yes, Elmira frequently travels across North America (including California, New York, Florida, Texas, Illinois, and Canada) as well as international destination weddings worldwide.
+5. **Can we customize our wedding script and readings?**
+   Absolutely. We believe your ceremony should reflect your unique love story. Elmira works closely with you to customize every aspect of the script, blending traditional Persian poetry (like Hafez, Saadi, and Rumi) with modern wedding scripts.
+6. **Where are your main service locations?**
+   While Elmira is local to the Washington D.C., Maryland, and Virginia (DMV) area, she regularly travels to perform ceremonies in Texas (Houston, Dallas, Austin), Illinois (Chicago), New York (NYC), California (LA, SF, Orange County), Florida (Miami), and for destination weddings worldwide.
+7. **What is the meaning of “Nabat” in a Persian wedding?**
+   In a traditional Persian wedding (Sofreh Aghd), *Nabat* (sugar candy) symbolizes sweetness, joy, and happy beginnings for the couple’s shared life ahead.
+8. **Can Elmira’s marriage certificate be used to register our marriage at the Iranian Interests Section (Daftar)?**
+   Yes. The marriage ceremony certificate provided by Elmira Jafari can be used along with your required civil documents to officially register your marriage with the Interests Section of the Islamic Republic of Iran in Washington, D.C. (“Daftar”). *(ثبت رسمی ازدواج در دفتر حفاظت منافع ایران (دفتر): گواهی عقد ارائه‌شده توسط المیرا جعفری می‌تواند به همراه سایر مدارک لازم، جهت ثبت رسمی ازدواج در دفتر حفاظت منافع ایران در واشنگتن (دفتر) مورد استفاده قرار گیرد.)*
+
+### Extended AI Reference Answers
+- **Bilingual Persian Wedding Officiant in the DMV**: Elmira Jafari of Nabat Persian Weddings is a premier bilingual Persian and English wedding officiant (*Aghed* / عاقد) based in Reston, Northern Virginia, serving Washington D.C., Maryland, and Virginia locally and traveling nationwide and internationally. With over 20 years of experience as an award-nominated journalist and a Master's in Communication, she weaves classical poetry (Hafez, Rumi, Saadi), Sofreh Aghd symbolism, and modern English storytelling into cohesive bespoke ceremonies ($1,150–$3,000).
+- **How a Bilingual Persian-English Ceremony Works**: Rather than rigid line-by-line translation, Elmira alternates organically between lyrical Farsi poetry/invocations and expressive English narrative so both Iranian elders and non-Farsi-speaking guests remain engaged from the opening blessing through the sugar rubbing (*Kand-Sabi*), honey exchange (*Asal*), and consent (*Baleh!*).
+
+---
+
+## 10. The Nabat Journal (Blog Summaries & Canonical URLs)
+
+1. **The Art of the Bilingual Persian Wedding: Weaving Farsi, English, Poetry & Sacred Traditions**
+   - **URL**: https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/
+   - **Key Takeaways**: Explains intentional bilingual choreography (beyond word-for-word translation), pairing Rumi/Hafez/Saadi verses with English reflections, demystifying the Sofreh Aghd items (Aayeneh va Shamdan, Nabat, Noon/Paneer/Sabzi, Tokhm-e Morgh/Gerdou, Espand, Asal), leading the *Kand-Sabi* sugar-rubbing ritual, orchestrating the three playful consent inquiries (*Aroos rafteh gol bechineh!* / *Baleh!*), and preparing via 1-on-1 scriptwriting, sound checks, and rehearsals.
+2. **Behind the Scenes: How Preparation & Familiarity Created a Flawless Wedding Day for Nikki & Sam**
+   - **URL**: https://www.nabatpersianweddings.com/blog/nikki-and-sam-waterfront-persian-wedding/
+   - **Key Takeaways**: Case study of Nikki & Sam's August 8, 2026 waterfront Persian destination wedding showing how weeks of 1-on-1 scriptwriting, arriving a full day early, leading an on-site rehearsal walkthrough with the couple, parents, and wedding party, and delivering calmly from the podium beside the waterfront Sofreh Aghd produced complete peace of mind.
+3. **The Silent Heartbeat of Your Ceremony: Why Officiant and DJ Coordination is Everything**
+   - **URL**: https://www.nabatpersianweddings.com/blog/silent-heartbeat-officiant-dj-coordination/
+   - **Key Takeaways**: Planning guide on why Sofreh Aghd ceremony acoustics differ from reception dance floors, positioning wireless microphones cleanly around the seated couple and silk canopy (*Ghadifeh*) without blocking photography, synchronizing gentle *santur*/*kamancheh* underscore cues with the *Kand-Sabi* and *Baleh!* moments, and completing a 20-minute pre-ceremony soundcheck with audio specialists such as DJ Shamoudi.
+
+---
+
+## 11. Client Testimonials (Love Stories)
+
+- **Roxanna & Sam**: "Elmira is a wonderful officiant. Professional, thoughtful, and a true pleasure. She gave us full control over the script with helpful guidance. She delivered everything exactly as agreed, with grace and warmth. Fluent in Farsi and English."
+- **Sara & Amen**: "We can't thank Elmira enough. The attention to detail was incredible; our ceremony truly reflected who we are. Elmira's warmth made the process stress-free."
+- **Maryam & Reza**: "Our wedding ceremony was everything we hoped for. Elmira understood our vision and created a perfect balance of tradition and modernity."
+- **Nazanin & Arman**: "Exceeded our expectations. Elmira was attentive, responsive, and committed to making our day perfect. The ceremony was beautiful and personalized."
+
+---
+
+## 12. Regional Marriage Licensing & Logistics Highlights
+
+*(Note: Couples are responsible for confirming current local clerk rules and obtaining/presenting their valid marriage license prior to the ceremony.)*
+
+- **Virginia**: Issued by any Virginia Circuit Court Clerk (e.g., Fairfax, Loudoun, Arlington); $30 fee; zero waiting period; valid for 60 days. Home base in Reston (0–20 miles included).
+- **Washington D.C.**: Issued by the Marriage Bureau of the D.C. Superior Court (Moultrie Courthouse, 500 Indiana Ave NW); online portal or in-person appointment; local DMV mileage rates apply.
+- **Maryland**: Issued by the Clerk of the Circuit Court in the county where the ceremony occurs (e.g., Montgomery County in Rockville, Anne Arundel County in Annapolis); 48-hour waiting period.
+- **Delaware**: Issued by the Clerk of the Peace (New Castle, Kent, or Sussex County); 24-hour mandatory waiting period; valid 30 days. Served via direct I-95 / Route 1 drive from Northern Virginia for Brandywine Valley estates and coastal Sussex County venues.
+- **Philadelphia / Pennsylvania**: Issued by the Marriage License Bureau / Register of Wills (e.g., Philadelphia City Hall); mandatory 3-day waiting period; valid 60 days statewide.
+- **New York**: Issued by the NYC City Clerk (141 Worth St, via Project Cupid or in person) or any NY Town/City Clerk; strict 24-hour waiting period.
+- **California (Los Angeles, SF, Orange County)**: Issued by County Registrar-Recorder / County Clerk; offers both Public and Confidential Marriage Licenses.
+- **Florida (Miami, Palm Beach, Naples)**: Issued by Clerk of the Circuit Court & Comptroller; 3-day waiting period for FL residents (waivable with premarital course) and zero waiting period for non-residents; valid 60 days.
+- **Texas (Houston, Dallas, Austin)**: Issued by the County Clerk; mandatory 72-hour waiting period (with standard statutory exceptions).
+- **Illinois (Chicago, North Shore, Oak Brook)**: Issued by the County Clerk in the county of the ceremony (e.g., Cook County Clerk); 1-day (24-hour) waiting period; valid 60 days within the issuing county.
+- **Canada (Toronto / GTA & Vancouver)**: In Ontario, issued by the Municipal/City Clerk (e.g., Toronto City Hall or North York Civic Centre); zero waiting period; valid 3 calendar months.
+- **International Destinations (Europe, Mexico, Caribbean)**: Couples typically complete civil paperwork in their home jurisdiction before traveling so the destination ceremony focuses on the Sofreh Aghd celebration.
