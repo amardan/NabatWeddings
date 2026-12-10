@@ -105,4 +105,67 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
       assert.ok(fs.existsSync(target), `Sitemap URL ${routePath} missing ${target}`);
     }
   });
+
+  test('llms-full.txt is larger than llms.txt and both enforce service boundaries and canonical CTA', () => {
+    const llms = fs.readFileSync(path.join(REPO_ROOT, 'llms.txt'), 'utf8');
+    const llmsFull = fs.readFileSync(path.join(REPO_ROOT, 'llms-full.txt'), 'utf8');
+    assert.ok(
+      Buffer.byteLength(llmsFull, 'utf8') > Buffer.byteLength(llms, 'utf8'),
+      'Expected llms-full.txt to be strictly larger than llms.txt'
+    );
+    for (const [name, content] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]) {
+      assert.match(content, /does NOT supply/i, `${name} missing Aghed-only service boundary`);
+      assert.match(content, /https:\/\/www\.nabatpersianweddings\.com\/#contact/, `${name} missing canonical /#contact CTA`);
+    }
+  });
+
+  test('all indexable HTML pages expose llms.txt alternate link in head', () => {
+    for (const file of htmlFiles) {
+      const rel = path.relative(REPO_ROOT, file);
+      if (rel === '404.html') continue;
+      const head = fs.readFileSync(file, 'utf8').split('</head>')[0];
+      assert.match(
+        head,
+        /<link\s+rel="alternate"\s+type="text\/markdown"\s+href="\/llms\.txt"\s*>/i,
+        `Missing <link rel="alternate" type="text/markdown" href="/llms.txt"> in ${rel}`
+      );
+    }
+  });
+
+  test('every FAQPage JSON-LD question appears visibly in the page body', () => {
+    const normalize = (str) =>
+      str
+        .replace(/&amp;/g, '&')
+        .replace(/&rsquo;|&#39;/g, "'")
+        .replace(/&ldquo;|&rdquo;|&quot;/g, '"')
+        .replace(/&mdash;/g, '—')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+
+    for (const file of htmlFiles) {
+      const rel = path.relative(REPO_ROOT, file);
+      const content = fs.readFileSync(file, 'utf8');
+      const bodyRaw = content.split('<body')[1] || '';
+      const bodyText = normalize(bodyRaw.replace(/<[^>]+>/g, ' '));
+      const ldMatches = [...content.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+      for (const m of ldMatches) {
+        const parsed = JSON.parse(m[1]);
+        const items = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+        for (const item of items) {
+          if (item['@type'] !== 'FAQPage') continue;
+          for (const q of item.mainEntity || []) {
+            const qNorm = normalize(q.name || '');
+            assert.ok(
+              bodyText.includes(qNorm),
+              `FAQPage question in ${rel} not visible in <body>: "${q.name}"`
+            );
+          }
+        }
+      }
+    }
+  });
 });
