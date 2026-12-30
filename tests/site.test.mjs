@@ -204,7 +204,7 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
     const vercelRaw = fs.readFileSync(path.join(REPO_ROOT, 'vercel.json'), 'utf8');
     assert.doesNotMatch(vercelRaw, /formsubmit\.co/i, 'vercel.json still references formsubmit.co');
     const vercelJson = JSON.parse(vercelRaw);
-    assert.equal(vercelJson.outputDirectory, undefined, 'vercel.json should omit outputDirectory "." so /api functions execute');
+    assert.equal(vercelJson.outputDirectory, '.', 'vercel.json should keep outputDirectory "." for the static site root');
 
     for (const file of htmlFiles) {
       const rel = path.relative(REPO_ROOT, file);
