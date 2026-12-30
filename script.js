@@ -481,9 +481,64 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        const showInquiryFallback = (formData, customNote) => {
+            if (!errorBox) return;
+            errorBox.textContent = '';
+
+            const lead = document.createElement('span');
+            lead.textContent = customNote || 'We could not send your inquiry automatically right now. Nothing you typed was lost — ';
+            errorBox.appendChild(lead);
+
+            const names = String(formData.name || '').trim();
+            const email = String(formData.email || '').trim();
+            const phone = String(formData.phone || '').trim();
+            const weddingDate = String(formData.wedding_date || '').trim();
+            const weddingLocation = String(formData.wedding_location || '').trim();
+            const message = String(formData.message || '').trim();
+
+            const subjectText = `Wedding Inquiry — ${names || 'Nabat Persian Weddings'}`;
+            const bodyLines = [
+                names ? `Names: ${names}` : '',
+                email ? `Email: ${email}` : '',
+                phone ? `Phone: ${phone}` : '',
+                weddingDate ? `Wedding Date: ${weddingDate}` : '',
+                weddingLocation ? `Location / Venue: ${weddingLocation}` : '',
+                message ? `\nMessage:\n${message}` : ''
+            ].filter(Boolean).join('\n');
+
+            const mailtoHref = `mailto:elmira.jafari.media@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyLines)}`;
+
+            const mailLink = document.createElement('a');
+            mailLink.href = mailtoHref;
+            mailLink.textContent = 'click here to open your pre-filled email';
+            mailLink.style.color = 'inherit';
+            mailLink.style.fontWeight = '600';
+            mailLink.style.textDecoration = 'underline';
+            errorBox.appendChild(mailLink);
+
+            const mid = document.createElement('span');
+            mid.textContent = ' (elmira.jafari.media@gmail.com) or call/text ';
+            errorBox.appendChild(mid);
+
+            const phoneLink = document.createElement('a');
+            phoneLink.href = 'tel:+17034239330';
+            phoneLink.textContent = '(703) 423-9330';
+            phoneLink.style.color = 'inherit';
+            phoneLink.style.fontWeight = '600';
+            phoneLink.style.textDecoration = 'underline';
+            errorBox.appendChild(phoneLink);
+
+            const end = document.createElement('span');
+            end.textContent = '.';
+            errorBox.appendChild(end);
+
+            errorBox.style.display = 'block';
+            restoreSubmitButton();
+        };
+
         luxuryForm.addEventListener('submit', async (e) => {
             if (!window.fetch || !window.FormData) {
-                return; // Let native form POST proceed on legacy browsers
+                return; // Let native form POST proceed to /api/contact/ on legacy browsers
             }
             e.preventDefault();
 
@@ -498,17 +553,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.style.cursor = 'wait';
             }
 
-            const rawAction = luxuryForm.getAttribute('action') || '';
-            const ajaxUrl = rawAction.includes('formsubmit.co/') && !rawAction.includes('/ajax/')
-                ? rawAction.replace('formsubmit.co/', 'formsubmit.co/ajax/')
-                : rawAction;
+            const rawAction = luxuryForm.getAttribute('action') || '/api/contact/';
+            const fd = new FormData(luxuryForm);
+            const payload = {
+                name: String(fd.get('name') || ''),
+                email: String(fd.get('email') || ''),
+                phone: String(fd.get('phone') || ''),
+                wedding_date: String(fd.get('wedding_date') || ''),
+                wedding_location: String(fd.get('wedding_location') || ''),
+                message: String(fd.get('message') || ''),
+                referral_source: String(fd.get('referral_source') || ''),
+                landing_page: String(fd.get('landing_page') || ''),
+                _honey: String(fd.get('_honey') || '')
+            };
 
             try {
-                const formData = new FormData(luxuryForm);
-                const response = await fetch(ajaxUrl, {
+                const response = await fetch(rawAction, {
                     method: 'POST',
-                    body: formData,
+                    body: JSON.stringify(payload),
                     headers: {
+                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     }
                 });
@@ -519,18 +583,34 @@ document.addEventListener('DOMContentLoaded', () => {
                         successBox.style.display = 'block';
                         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
-                } else {
-                    // Fallback to native form submission if AJAX endpoint rejects
-                    HTMLFormElement.prototype.submit.call(luxuryForm);
+                    if (typeof window.va === 'function') {
+                        window.va('event', { name: 'inquiry_submitted' });
+                    }
+                    return;
                 }
-            } catch (err) {
-                if (navigator.onLine === false && errorBox) {
-                    errorBox.textContent = 'Unable to send inquiry while offline. Please check your connection or email elmira.jafari.media@gmail.com directly.';
+
+                let serverMsg = '';
+                try {
+                    const errJson = await response.json();
+                    if (errJson && typeof errJson.error === 'string' && response.status === 400) {
+                        serverMsg = errJson.error;
+                    }
+                } catch (_) {
+                    serverMsg = '';
+                }
+
+                if (serverMsg && errorBox) {
+                    errorBox.textContent = serverMsg;
                     errorBox.style.display = 'block';
                     restoreSubmitButton();
                 } else {
-                    // Network/CORS fallback to native form submission
-                    HTMLFormElement.prototype.submit.call(luxuryForm);
+                    showInquiryFallback(payload);
+                }
+            } catch (_) {
+                if (navigator.onLine === false) {
+                    showInquiryFallback(payload, 'You appear to be offline, so we could not send your inquiry automatically. Nothing you typed was lost — ');
+                } else {
+                    showInquiryFallback(payload);
                 }
             }
         });

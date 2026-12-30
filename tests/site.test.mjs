@@ -199,4 +199,154 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
       assert.match(html, /<input\s+type="hidden"\s+name="landing_page"/i, `Missing landing_page input in ${rel}`);
     }
   });
+
+  test('no HTML file or vercel.json references formsubmit.co and forms post to /api/contact/', () => {
+    const vercelRaw = fs.readFileSync(path.join(REPO_ROOT, 'vercel.json'), 'utf8');
+    assert.doesNotMatch(vercelRaw, /formsubmit\.co/i, 'vercel.json still references formsubmit.co');
+    const vercelJson = JSON.parse(vercelRaw);
+    assert.equal(vercelJson.outputDirectory, undefined, 'vercel.json should omit outputDirectory "." so /api functions execute');
+
+    for (const file of htmlFiles) {
+      const rel = path.relative(REPO_ROOT, file);
+      const html = fs.readFileSync(file, 'utf8');
+      assert.doesNotMatch(html, /formsubmit\.co/i, `${rel} still references formsubmit.co`);
+    }
+
+    const scriptJs = fs.readFileSync(path.join(REPO_ROOT, 'script.js'), 'utf8');
+    assert.doesNotMatch(scriptJs, /formsubmit\.co/i, 'script.js still references formsubmit.co');
+
+    for (const rel of ['index.html', path.join('contact', 'index.html')]) {
+      const html = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
+      assert.match(html, /<form\s+action="\/api\/contact\/"\s+method="POST"/i, `${rel} should post to /api/contact/`);
+    }
+  });
+});
+
+describe('Contact API Handler (/api/contact.mjs)', async () => {
+  const { GET, POST } = await import('../api/contact.mjs');
+
+  test('GET returns 405 Method Not Allowed', async () => {
+    const res = await GET();
+    assert.equal(res.status, 405);
+    const body = await res.json();
+    assert.equal(body.ok, false);
+  });
+
+  test('POST with missing required fields returns 400', async () => {
+    const req = new Request('https://www.nabatpersianweddings.com/api/contact/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name: 'Shirin' })
+    });
+    const res = await POST(req);
+    assert.equal(res.status, 400);
+    const body = await res.json();
+    assert.equal(body.ok, false);
+  });
+
+  test('POST with honeypot filled returns 200 without calling fetch', async () => {
+    const originalFetch = globalThis.fetch;
+    let called = false;
+    globalThis.fetch = async () => {
+      called = true;
+      throw new Error('fetch should not be called for honeypot');
+    };
+    try {
+      const req = new Request('https://www.nabatpersianweddings.com/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _honey: 'http://spam.example', name: 'Bot' })
+      });
+      const res = await POST(req);
+      assert.equal(res.status, 200);
+      assert.equal(called, false);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('POST without RESEND_API_KEY returns 503', async () => {
+    const prevKey = process.env.RESEND_API_KEY;
+    delete process.env.RESEND_API_KEY;
+    try {
+      const req = new Request('https://www.nabatpersianweddings.com/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: 'Shirin & Darius',
+          email: 'shirin@example.com',
+          phone: '703-555-0100',
+          message: 'Looking for a bilingual Persian ceremony in Reston.'
+        })
+      });
+      const res = await POST(req);
+      assert.equal(res.status, 503);
+      const body = await res.json();
+      assert.equal(body.ok, false);
+    } finally {
+      if (prevKey !== undefined) process.env.RESEND_API_KEY = prevKey;
+    }
+  });
+
+  test('POST with valid payload sends expected Resend request and returns 200', async () => {
+    const prevKey = process.env.RESEND_API_KEY;
+    const prevTo = process.env.RESEND_TO_EMAIL;
+    const prevFrom = process.env.RESEND_FROM_EMAIL;
+    const originalFetch = globalThis.fetch;
+
+    process.env.RESEND_API_KEY = 're_test_123';
+    delete process.env.RESEND_TO_EMAIL;
+    delete process.env.RESEND_FROM_EMAIL;
+
+    let capturedUrl = null;
+    let capturedInit = null;
+    globalThis.fetch = async (url, init) => {
+      capturedUrl = url;
+      capturedInit = init;
+      return new Response(JSON.stringify({ id: 'email_abc' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    };
+
+    try {
+      const req = new Request('https://www.nabatpersianweddings.com/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: 'Shirin & <Darius>\r\nInjected',
+          email: 'shirin@example.com',
+          phone: '703-555-0100',
+          wedding_date: '2027-06-12',
+          wedding_location: 'Reston, VA',
+          referral_source: 'ChatGPT',
+          landing_page: '/collections/',
+          message: 'We would love to check availability.\nThank you!'
+        })
+      });
+      const res = await POST(req);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.deepEqual(body, { ok: true, id: 'email_abc' });
+
+      assert.equal(capturedUrl, 'https://api.resend.com/emails');
+      assert.equal(capturedInit.method, 'POST');
+      assert.equal(capturedInit.headers.Authorization, 'Bearer re_test_123');
+      const sent = JSON.parse(capturedInit.body);
+      assert.deepEqual(sent.to, ['elmira.jafari.media@gmail.com']);
+      assert.equal(sent.reply_to, 'shirin@example.com');
+      assert.doesNotMatch(sent.subject, /[\r\n]/);
+      assert.match(sent.html, /&lt;Darius&gt;/);
+      assert.match(sent.html, /ChatGPT/);
+      assert.match(sent.text, /Referral Source: ChatGPT/);
+    } finally {
+      globalThis.fetch = originalFetch;
+      if (prevKey === undefined) delete process.env.RESEND_API_KEY;
+      else process.env.RESEND_API_KEY = prevKey;
+      if (prevTo === undefined) delete process.env.RESEND_TO_EMAIL;
+      else process.env.RESEND_TO_EMAIL = prevTo;
+      if (prevFrom === undefined) delete process.env.RESEND_FROM_EMAIL;
+      else process.env.RESEND_FROM_EMAIL = prevFrom;
+    }
+  });
 });

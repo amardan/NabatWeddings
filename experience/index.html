@@ -1023,12 +1023,8 @@
                 <p class="contact-info">Email: <a href="mailto:elmira.jafari.media@gmail.com">elmira.jafari.media@gmail.com</a></p>
             </div>
             
-            <!-- Using formsubmit.co for a fully working backend submission -->
-            <form action="https://formsubmit.co/elmira.jafari.media@gmail.com" method="POST" class="luxury-form">
-                <!-- Configuration for FormSubmit -->
-                <input type="hidden" name="_subject" value="New Wedding Inquiry - Nabat Persian Weddings">
-                <input type="hidden" name="_next" value="https://www.nabatpersianweddings.com/contact/?sent=true">
-                <input type="hidden" name="_template" value="table">
+            <!-- Submitting to first-party Vercel Serverless Function (/api/contact/) backed by Resend -->
+            <form action="/api/contact/" method="POST" class="luxury-form">
                 <!-- Honeypot field to catch bots silently -->
                 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <!-- AI / Search referral attribution populated by script.js -->
@@ -1136,6 +1132,6 @@
         <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
     </div>
 
-    <script src="/script.js?v=2.3"></script>
+    <script src="/script.js?v=2.4"></script>
 </body>
 </html>
