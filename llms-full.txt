@@ -172,13 +172,25 @@ Couples interested in checking date availability or scheduling a consultation sh
 
 ## 10. The Nabat Journal (Blog Summaries & Canonical URLs)
 
-1. **The Art of the Bilingual Persian Wedding: Weaving Farsi, English, Poetry & Sacred Traditions**
+1. **Persian Wedding Marriage License Guide: Virginia, Maryland, Washington D.C. & Iranian Daftar Registration**
+   - **URL**: https://www.nabatpersianweddings.com/blog/persian-wedding-marriage-license-dmv-daftar/
+   - **Key Takeaways**: Side-by-side comparison of Washington D.C. (flexible officiant registration, no waiting period, never expires), Virginia (any Circuit Court Clerk, no waiting period, 60-day validity, strict court-bonded celebrant rule prompting many couples to pair a quick courthouse signing with their bilingual *Aghd*), and Maryland (county-specific license, 48-hour waiting period, 6-month validity). Includes bilingual details on registering with the Iranian Interests Section in Washington, D.C. ("Daftar" / دفتر حفاظت منافع ایران).
+2. **Persian Wedding Ceremony Timeline & Sofreh Aghd Guide: Complete Order of a Bilingual Aghd**
+   - **URL**: https://www.nabatpersianweddings.com/blog/persian-wedding-ceremony-timeline-sofreh-aghd-guide/
+   - **Key Takeaways**: Minute-by-minute order of a 30–45 minute bilingual Persian wedding ceremony covering Processional, Bilingual Welcome, *Sofreh Aghd* symbol highlights, Hafez/Rumi/Saadi poetry, *Kand-Sabi* sugar rubbing, the three playful consent inquiries (*Aroos rafteh gol bechineh!*, *Baleh!*), personal vows/rings, *Asal* honey exchange, and recessional, plus tips for engaging non-Persian guests.
+3. **Persian Wedding Officiant Cost & Packages Guide (2026): Pricing Breakdown & Buyer Checklist**
+   - **URL**: https://www.nabatpersianweddings.com/blog/persian-wedding-officiant-cost-guide/
+   - **Key Takeaways**: Transparent 2026 comparison table of Nabat's 5 collections (Simple `$1,150`, Light `$1,350`, Full `$1,650`, Domestic Destination `$2,250`, International Destination `$3,000`; 50% deposit), DMV mileage tiers from Reston, VA (`0–20 mi` included up to `75–100 mi` `$130`), cost drivers, and 7 questions to ask before booking an officiant.
+4. **Farsi Overview Page (نسخه فارسی — عاقد فارسی‌زبان و دوزبانه)**
+   - **URL**: https://www.nabatpersianweddings.com/fa/
+   - **Key Takeaways**: Dedicated RTL Persian landing page (`hreflang="fa"`) with Elmira Jafari's bio, explicit Aghed-only service boundary, transparent USD package table, Daftar registration note, and 5 Farsi FAQ answers tailored to Persian-language queries.
+5. **The Art of the Bilingual Persian Wedding: Weaving Farsi, English, Poetry & Sacred Traditions**
    - **URL**: https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/
    - **Key Takeaways**: Explains intentional bilingual choreography (beyond word-for-word translation), pairing Rumi/Hafez/Saadi verses with English reflections, demystifying the Sofreh Aghd items (Aayeneh va Shamdan, Nabat, Noon/Paneer/Sabzi, Tokhm-e Morgh/Gerdou, Espand, Asal), leading the *Kand-Sabi* sugar-rubbing ritual, orchestrating the three playful consent inquiries (*Aroos rafteh gol bechineh!* / *Baleh!*), and preparing via 1-on-1 scriptwriting, sound checks, and rehearsals.
-2. **Behind the Scenes: How Preparation & Familiarity Created a Flawless Wedding Day for Nikki & Sam**
+6. **Behind the Scenes: How Preparation & Familiarity Created a Flawless Wedding Day for Nikki & Sam**
    - **URL**: https://www.nabatpersianweddings.com/blog/nikki-and-sam-waterfront-persian-wedding/
    - **Key Takeaways**: Case study of Nikki & Sam's August 8, 2026 waterfront Persian destination wedding showing how weeks of 1-on-1 scriptwriting, arriving a full day early, leading an on-site rehearsal walkthrough with the couple, parents, and wedding party, and delivering calmly from the podium beside the waterfront Sofreh Aghd produced complete peace of mind.
-3. **The Silent Heartbeat of Your Ceremony: Why Officiant and DJ Coordination is Everything**
+7. **The Silent Heartbeat of Your Ceremony: Why Officiant and DJ Coordination is Everything**
    - **URL**: https://www.nabatpersianweddings.com/blog/silent-heartbeat-officiant-dj-coordination/
    - **Key Takeaways**: Planning guide on why Sofreh Aghd ceremony acoustics differ from reception dance floors, positioning wireless microphones cleanly around the seated couple and silk canopy (*Ghadifeh*) without blocking photography, synchronizing gentle *santur*/*kamancheh* underscore cues with the *Kand-Sabi* and *Baleh!* moments, and completing a 20-minute pre-ceremony soundcheck with audio specialists such as DJ Shamoudi.
 

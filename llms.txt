@@ -54,9 +54,13 @@ This concise index provides verified core facts and canonical URLs for LLMs, sea
 
 ## Canonical Site Directory
 
-- **Homepage**: [https://www.nabatpersianweddings.com/](https://www.nabatpersianweddings.com/)
+- **Homepage (English)**: [https://www.nabatpersianweddings.com/](https://www.nabatpersianweddings.com/)
+- **Farsi Landing Page (نسخه فارسی)**: [https://www.nabatpersianweddings.com/fa/](https://www.nabatpersianweddings.com/fa/)
 - **Collections & Pricing**: [https://www.nabatpersianweddings.com/collections/](https://www.nabatpersianweddings.com/collections/)
 - **The Nabat Journal (Blog)**: [https://www.nabatpersianweddings.com/blog/](https://www.nabatpersianweddings.com/blog/)
+  - *VA, MD, D.C. Marriage License & Iranian Daftar Guide*: [https://www.nabatpersianweddings.com/blog/persian-wedding-marriage-license-dmv-daftar/](https://www.nabatpersianweddings.com/blog/persian-wedding-marriage-license-dmv-daftar/)
+  - *Persian Wedding Ceremony Timeline & Sofreh Aghd Guide*: [https://www.nabatpersianweddings.com/blog/persian-wedding-ceremony-timeline-sofreh-aghd-guide/](https://www.nabatpersianweddings.com/blog/persian-wedding-ceremony-timeline-sofreh-aghd-guide/)
+  - *Persian Wedding Officiant Cost & Packages Guide (2026)*: [https://www.nabatpersianweddings.com/blog/persian-wedding-officiant-cost-guide/](https://www.nabatpersianweddings.com/blog/persian-wedding-officiant-cost-guide/)
   - *The Art of Bilingual Persian Weddings*: [https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/](https://www.nabatpersianweddings.com/blog/the-art-of-bilingual-persian-weddings/)
   - *Nikki & Sam's Waterfront Persian Wedding*: [https://www.nabatpersianweddings.com/blog/nikki-and-sam-waterfront-persian-wedding/](https://www.nabatpersianweddings.com/blog/nikki-and-sam-waterfront-persian-wedding/)
   - *Officiant & DJ Coordination Guide*: [https://www.nabatpersianweddings.com/blog/silent-heartbeat-officiant-dj-coordination/](https://www.nabatpersianweddings.com/blog/silent-heartbeat-officiant-dj-coordination/)

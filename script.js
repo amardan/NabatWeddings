@@ -25,6 +25,100 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyContactContextFromQuery(window.location.search);
 
+    // Lightweight AI Search & Referral Attribution (first-touch per session)
+    (function initReferralAttribution() {
+        const AI_SOURCES = new Set([
+            'ChatGPT',
+            'Perplexity',
+            'Claude',
+            'Google Gemini',
+            'Bing / Copilot',
+            'Meta AI',
+            'Grok / X'
+        ]);
+
+        function classifySource(raw) {
+            if (!raw) return null;
+            const s = raw.toLowerCase();
+            if (s.includes('chatgpt') || s.includes('openai')) return 'ChatGPT';
+            if (s.includes('perplexity')) return 'Perplexity';
+            if (s.includes('claude') || s.includes('anthropic')) return 'Claude';
+            if (s.includes('gemini.google') || s === 'gemini' || s.includes('bard.google')) return 'Google Gemini';
+            if (s.includes('copilot.microsoft') || s.includes('bing.com') || s === 'bing' || s === 'copilot') return 'Bing / Copilot';
+            if (s.includes('meta.ai')) return 'Meta AI';
+            if (s.includes('grok.com') || s.includes('x.ai') || s === 'grok') return 'Grok / X';
+            if (s.includes('google.')) return 'Google Search';
+            if (s.includes('instagram')) return 'Instagram';
+            if (s.includes('reddit')) return 'Reddit';
+            return null;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = params.get('utm_source') || '';
+        let referrerHost = '';
+        if (document.referrer) {
+            try {
+                const refUrl = new URL(document.referrer);
+                if (refUrl.hostname !== window.location.hostname) {
+                    referrerHost = refUrl.hostname;
+                }
+            } catch (_) {
+                referrerHost = '';
+            }
+        }
+
+        const detectedFromUtm = classifySource(utmSource);
+        const detectedFromRef = classifySource(referrerHost);
+        const detectedSource = detectedFromUtm || detectedFromRef || (referrerHost ? referrerHost : null);
+
+        let storedSource = '';
+        let storedLanding = '';
+        let alreadyLogged = false;
+
+        try {
+            storedSource = sessionStorage.getItem('nabat_referral_source') || '';
+            storedLanding = sessionStorage.getItem('nabat_landing_page') || '';
+            alreadyLogged = sessionStorage.getItem('nabat_ai_ref_logged') === '1';
+
+            const shouldUpdateSource =
+                !storedSource ||
+                storedSource === 'Direct / Other' ||
+                (detectedSource && (AI_SOURCES.has(detectedSource) || Boolean(detectedFromUtm)));
+
+            if (shouldUpdateSource) {
+                storedSource = detectedSource || 'Direct / Other';
+                sessionStorage.setItem('nabat_referral_source', storedSource);
+            }
+            if (!storedLanding) {
+                storedLanding = window.location.pathname + window.location.search;
+                sessionStorage.setItem('nabat_landing_page', storedLanding);
+            }
+        } catch (_) {
+            storedSource = detectedSource || 'Direct / Other';
+            storedLanding = window.location.pathname + window.location.search;
+        }
+
+        if (AI_SOURCES.has(storedSource) && !alreadyLogged) {
+            try {
+                sessionStorage.setItem('nabat_ai_ref_logged', '1');
+            } catch (_) {}
+            if (typeof window.va === 'function') {
+                window.va('event', {
+                    name: 'ai_referral',
+                    data: {
+                        source: storedSource,
+                        landing: window.location.pathname
+                    }
+                });
+            }
+        }
+
+        const refInput = document.querySelector('input[name="referral_source"]');
+        const landingInput = document.querySelector('input[name="landing_page"]');
+        if (refInput) refInput.value = storedSource || 'Direct / Other';
+        if (landingInput) landingInput.value = storedLanding || window.location.pathname;
+    })();
+
     // Show success message if redirected back after form submission
     if (window.location.search.includes('sent=true')) {
         const form = document.querySelector('.luxury-form');

@@ -29,7 +29,7 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
   const htmlFiles = findHtmlFiles(REPO_ROOT);
 
   test('all expected HTML routes exist on disk', () => {
-    assert.equal(htmlFiles.length, 28, 'Expected 28 HTML files across root, scroll-alias routes, blog, and locations');
+    assert.equal(htmlFiles.length, 32, 'Expected 32 HTML files across root, scroll-alias routes, /fa/, blog, and locations');
   });
 
   test('vercel.json is valid JSON and configures clean redirects and headers', () => {
@@ -166,6 +166,37 @@ describe('Nabat Persian Weddings — Static Site Integrity', () => {
           }
         }
       }
+    }
+  });
+
+  test('location pages use objective non-superlative FAQ questions', () => {
+    const locationsDir = path.join(REPO_ROOT, 'locations');
+    const locFiles = findHtmlFiles(locationsDir);
+    for (const file of locFiles) {
+      const rel = path.relative(REPO_ROOT, file);
+      const content = fs.readFileSync(file, 'utf8');
+      assert.doesNotMatch(
+        content,
+        /Who is the (?:premier|top-rated|top )/i,
+        `Found self-promotional FAQ question in ${rel}`
+      );
+    }
+  });
+
+  test('index.html and fa/index.html declare reciprocal hreflang tags', () => {
+    const enHtml = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8').split('</head>')[0];
+    const faHtml = fs.readFileSync(path.join(REPO_ROOT, 'fa', 'index.html'), 'utf8').split('</head>')[0];
+    for (const [label, head] of [['index.html', enHtml], ['fa/index.html', faHtml]]) {
+      assert.match(head, /<link\s+rel="alternate"\s+hreflang="en"\s+href="https:\/\/www\.nabatpersianweddings\.com\/"\s*>/i, `Missing hreflang="en" in ${label}`);
+      assert.match(head, /<link\s+rel="alternate"\s+hreflang="fa"\s+href="https:\/\/www\.nabatpersianweddings\.com\/fa\/"\s*>/i, `Missing hreflang="fa" in ${label}`);
+    }
+  });
+
+  test('index.html and contact/index.html include referral attribution hidden inputs', () => {
+    for (const rel of ['index.html', path.join('contact', 'index.html')]) {
+      const html = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
+      assert.match(html, /<input\s+type="hidden"\s+name="referral_source"/i, `Missing referral_source input in ${rel}`);
+      assert.match(html, /<input\s+type="hidden"\s+name="landing_page"/i, `Missing landing_page input in ${rel}`);
     }
   });
 });
